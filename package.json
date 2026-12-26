@@ -1,0 +1,12 @@
+{
+  "name": "triage-lab",
+  "version": "1.0.0",
+  "description": "An emergency room simulator that compares ways of choosing who is seen next",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "experiment": "node experiment.mjs",
+    "demo": "python3 -m http.server 8000"
+  }
+}

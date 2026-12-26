@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triage Lab, who should be seen next?</title>
+<meta name="description" content="Two emergency rooms, the same patients, different rules. Change the rule or the shifts and see who waits too long.">
+<link rel="stylesheet" href="base.css">
+<style>
+  .top { background: #0f5c63; color: #fff; padding: var(--s600) 0 var(--s300); }
+  .top h1 { max-width: 680px; } .top p { max-width: 600px; margin-top: var(--s200); }
+  .stage { background: #0f5c63; padding-bottom: var(--s600); }
+  .rooms { display: grid; gap: var(--s200); }
+  .room { background: var(--surface); border-radius: 16px; overflow: hidden; }
+  .bar { display: grid; gap: var(--s100); padding: var(--s200); }
+  select { appearance: none; width: 100%; min-height: 44px; padding: var(--s75) var(--s500) var(--s75) var(--s100); border: 1px solid var(--line); border-radius: 8px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 256 256'%3E%3Cpath fill='%2317120f' d='m213.7 101.7-80 80a8 8 0 0 1-11.4 0l-80-80a8 8 0 0 1 11.4-11.4L128 164.7l74.3-74.4a8 8 0 0 1 11.4 11.4Z'/%3E%3C/svg%3E") no-repeat right 12px center; font: 600 16px/24px Poppins, sans-serif; color: inherit; }
+  canvas { display: block; width: 100%; height: 330px; background: #eef4f4; }
+  .tally { display: grid; gap: var(--s75); padding: var(--s200); }
+  .tally div { display: grid; grid-template-columns: 116px 1fr 44px; gap: var(--s100); align-items: center; font-variant-numeric: tabular-nums; }
+  .track { position: relative; height: 16px; border-radius: 4px; background: var(--soft); } .track i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; } .track b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+  .tally .n { text-align: right; }
+  .desk { display: grid; gap: var(--s200) var(--s400); margin-top: var(--s200); background: var(--surface); border-radius: 16px; padding: var(--s200); align-items: center; }
+  .desk label > span { display: flex; justify-content: space-between; }
+  .clock { display: flex; align-items: center; gap: var(--s200); font-variant-numeric: tabular-nums; }
+  section.plain { padding: var(--s700) 0 0; }
+  .cols { display: grid; gap: var(--s300); margin-top: var(--s300); }
+  @media (min-width: 900px) { .rooms { grid-template-columns: 1fr 1fr; gap: var(--s300); } .desk { grid-template-columns: auto 1fr 1fr; padding: var(--s300); } .cols { grid-template-columns: repeat(3, 1fr); gap: var(--s400); } canvas { height: 360px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1 class="heading-1">Who should<br>be seen next?</h1>
+  <p class="title-2">Two emergency rooms get exactly the same patients. Give each one a rule and watch who waits too long.</p>
+</div></header>
+<main>
+<div class="stage"><div class="wrap">
+  <div class="rooms">
+    <div class="room"><div class="bar"><label class="sr" for="r0">Rule for the first room</label><select id="r0"></select></div><canvas id="c0" role="img" aria-label="The first waiting room"></canvas><div class="tally" id="t0"></div></div>
+    <div class="room"><div class="bar"><label class="sr" for="r1">Rule for the second room</label><select id="r1"></select></div><canvas id="c1" role="img" aria-label="The second waiting room"></canvas><div class="tally" id="t1"></div></div>
+  </div>
+  <div class="desk">
+    <div class="clock"><button class="btn button-md" id="play">Pause</button><span class="heading-5" id="time">6:00 pm</span></div>
+    <label class="body-5"><span class="body-6"><span>Patients an hour</span><b class="body-4" id="lv"></b></span><input type="range" id="load" min="6" max="16" value="12"></label>
+    <label class="body-5"><span class="body-6"><span>Doctors, on average</span><b class="body-4" id="dv"></b></span><input type="range" id="docs" min="3" max="8" value="5"></label>
+  </div>
+</div></div>
+
+<section class="plain"><div class="wrap">
+  <h2 class="heading-3">What I found</h2>
+  <p class="subtle" style="max-width:680px;margin-top:12px">Averages over 40 simulated months. Everybody who came through the door was the same for every rule.</p>
+  <div class="cols">
+    <div><h3 class="heading-6">My first idea left people behind</h3><p style="margin-top:8px">My first hospital project always took the most urgent patient. The least urgent met their target only 42% of the time, and one in twenty waited over 13 hours.</p></div>
+    <div><h3 class="heading-6">The obvious fix hurt others</h3><p style="margin-top:8px">Counting waiting time for everyone sounds fair. But very urgent patients seen on time fell from 93% to 47%.</p></div>
+    <div><h3 class="heading-6">Better hours beat better rules</h3><p style="margin-top:8px">The same 15 shifts a day, moved to match the crowd, took the least urgent from 42% to 88% on time, and nobody else lost.</p></div>
+  </div>
+</div></section>
+<section class="plain"><div class="wrap">
+  <h2 class="heading-3">How far to trust it</h2>
+  <p style="max-width:680px;margin-top:16px">With simple settings, the simulator matches three formulas from queueing theory, so the engine is right. The arrivals and treatment times are my assumptions, not data from a hospital. A real one should put in its own numbers before it changes anything.</p>
+  <p style="max-width:680px;margin-top:16px" class="subtle">A level 1 patient here waits for the next doctor to finish. A real team would drop everything and run.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><p class="caption-2 subtle">Triage Lab by Rachana Bhaskar Gowda. Safe waits follow the Australasian Triage Scale. Not for medical decisions.</p></div></footer>
+<script type="module">
+import { patients, Room, POLICIES, TARGET, GOAL, measure, roster } from './sim.js';
+const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLOR = ['', '#c92a2a', '#e8590c', '#f2b705', '#2b8a3e', '#1971c2'], NAME = ['', 'Right now', '10 minutes', '30 minutes', '1 hour', '2 hours'];
+// 15 shifts a day found by experiment.mjs, as hours of the day. Fewer or more doctors keep the same pattern.
+const STARTS = [0, 1, 6, 7, 8, 8, 9, 9, 11, 15, 15, 16, 17, 17, 18];
+const shifts = n => { const k = n * 3; return roster(Array.from({ length: k }, (_, i) => STARTS[Math.floor((i + .5) * 15 / k)])); };
+const CHOICES = [['strict', 0, 'Most urgent first'], ['clock', 0, 'Urgency plus waiting time'], ['guarded', 0, 'Urgent first, then waiting time'], ['fifo', 0, 'First come, first served'], ['fast', 0, 'One doctor kept for minor cases'], ['strict', 1, 'Most urgent first, better shifts'], ['guarded', 1, 'Urgent, then waiting, better shifts']];
+for (const [i, pick] of [[0, 0], [1, 5]]) { $('r' + i).innerHTML = CHOICES.map((c, k) => `<option value="${k}">${c[2]}</option>`).join(''); $('r' + i).value = pick; }
+let rooms = [], now = 0, playing = !still, last = 0, seed = 8;
+const doctorsOf = c => c[1] ? shifts(+$('docs').value) : +$('docs').value;
+function reset() {
+  const opt = { perHour: +$('load').value }, day = patients(opt, 3, seed); $('lv').textContent = opt.perHour; $('dv').textContent = $('docs').value;
+  rooms = [0, 1].map(i => { const c = CHOICES[$('r' + i).value]; return new Room(day, doctorsOf(c), POLICIES[c[0]]); });
+  now = 1440 + 1080; rooms.forEach(r => r.until(now)); draw(); clearTimeout(reset.t); reset.t = setTimeout(tally, 120);
+}
+function tally() {
+  const months = Array.from({ length: 12 }, (_, s) => patients({ perHour: +$('load').value }, 31, 500 + s));
+  [0, 1].forEach(i => {
+    const c = CHOICES[$('r' + i).value], all = months.map(m => measure(new Room(m, doctorsOf(c), POLICIES[c[0]]).finish().people, 1440));
+    $('t' + i).innerHTML = '<p class="body-6 subtle">Seen within their safe wait, over 12 simulated months. The line is the goal.</p>' + [2, 3, 4, 5].map(l => { const v = all.reduce((s, r) => s + r[l].onTime, 0) / all.length * 100, ok = v >= GOAL[l] * 100; return `<div class="body-6"><span>${l}, ${NAME[l]}</span><span class="track"><i style="width:${v}%;background:${COLOR[l]}"></i><b style="left:${GOAL[l] * 100}%"></b></span><span class="n body-4" style="color:${ok ? 'var(--good)' : 'var(--bad)'}">${v.toFixed(0)}%</span></div>`; }).join('');
+  });
+}
+function person(x, px, py, s, level, used) {
+  if (level > 1) { x.lineWidth = s * .13; x.strokeStyle = '#d5dfe0'; x.beginPath(); x.arc(px, py, s, 0, 7); x.stroke(); x.strokeStyle = used >= 1 ? '#17120f' : COLOR[level]; x.beginPath(); x.arc(px, py, s, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, used)); x.stroke(); }
+  if (used >= 1) { x.fillStyle = '#17120f'; x.beginPath(); x.arc(px, py, s, 0, 7); x.fill(); }
+  x.fillStyle = COLOR[level]; x.beginPath(); x.moveTo(px - s * .5, py + s * .68); x.bezierCurveTo(px - s * .52, py - s * .05, px + s * .52, py - s * .05, px + s * .5, py + s * .68); x.fill();
+  x.fillStyle = '#f3c9a4'; x.beginPath(); x.arc(px, py - s * .3, s * .3, 0, 7); x.fill(); x.fillStyle = '#3a2a22'; x.beginPath(); x.arc(px, py - s * .36, s * .31, Math.PI, 0); x.fill();
+  x.fillStyle = level === 3 ? '#17120f' : '#fff'; x.font = `600 ${s * .5}px Poppins, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(level, px, py + s * .4);
+}
+function draw() {
+  if (!$("c0").clientWidth) return; // not laid out yet, for example while its window is opening
+  rooms.forEach((r, i) => {
+    const c = $('c' + i), x = c.getContext('2d'), W = c.clientWidth, H = c.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
+    x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); x.fillStyle = '#d7e6e6'; x.fillRect(0, 0, W, 108);
+    const n = r.doctors.length, w = (W - 32) / n, on = r.onDuty(now); x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = '#17120f'; x.font = '600 14px Poppins, sans-serif'; x.fillText(`${Math.max(on, r.doctors.filter(Boolean).length)} doctors working`, 16, 24);
+    r.doctors.forEach((p, k) => {
+      const bx = 16 + w * k + w / 2, bw = Math.min(56, w - 6); const off = !p && r.doctors.filter(Boolean).length + r.doctors.slice(0, k).filter(q => !q).length >= on;
+      x.fillStyle = off ? '#c4d6d6' : '#fff'; x.beginPath(); x.roundRect(bx - bw / 2, 36, bw, 60, 8); x.fill();
+      if (p) { person(x, bx, 62, Math.min(20, bw * .4), p.level, 0); x.fillStyle = '#d5dfe0'; x.fillRect(bx - bw / 2 + 6, 87, bw - 12, 4); x.fillStyle = '#0f5c63'; x.fillRect(bx - bw / 2 + 6, 87, (bw - 12) * Math.min(1, (now - p.start) / p.need), 4); }
+      else { x.fillStyle = '#5a5350'; x.font = '400 12px Poppins, sans-serif'; x.textAlign = 'center'; x.fillText(off ? 'Off' : 'Free', bx, 70); }
+    });
+    const late = r.waiting.filter(p => p.level > 1 && now - p.at > TARGET[p.level]).length;
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = '#17120f'; x.font = '600 14px Poppins, sans-serif'; x.fillText(`${r.waiting.length} waiting${late ? `, ${late} past their safe wait` : ''}`, 16, 134);
+    const area = (W - 32) * (H - 158); let s = 22; while (s > 9 && r.waiting.length * (s * 2.4) ** 2 > area * .92) s -= .5;
+    const per = Math.floor((W - 32) / (s * 2.4)); [...r.waiting].sort((a, b) => a.level - b.level || a.at - b.at).forEach((p, k) => person(x, 16 + s * 1.2 + (k % per) * s * 2.4, 148 + s * 1.2 + Math.floor(k / per) * s * 2.4, s, p.level, p.level === 1 ? 0 : (now - p.at) / TARGET[p.level]));
+  });
+  const m = Math.floor(now) % 1440, h = Math.floor(m / 60); $('time').textContent = `${h % 12 || 12}:${String(m % 60 - m % 60 % 5).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+}
+function loop(t) { const dt = Math.min(.1, (t - last) / 1000); last = t; if (playing && !document.hidden) { now += dt * 24; if (now > 3 * 1440 - 30) { seed++; reset(); } rooms.forEach(r => r.until(now)); draw(); } requestAnimationFrame(loop); }
+$('play').textContent = playing ? 'Pause' : 'Play'; $('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; };
+for (const id of ['r0', 'r1', 'load', 'docs']) $(id).oninput = reset;
+new ResizeObserver(draw).observe($('c0')); reset(); document.fonts?.ready.then(draw); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

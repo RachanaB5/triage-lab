@@ -1,0 +1,496 @@
+{
+ "settings": {
+  "perHour": 12,
+  "doctors": 5,
+  "mix": [
+   0.01,
+   0.1,
+   0.35,
+   0.42,
+   0.12
+  ],
+  "minutes": [
+   45,
+   35,
+   25,
+   15,
+   10
+  ],
+  "spread": 0.6,
+  "day": [
+   0.55,
+   0.45,
+   0.4,
+   0.35,
+   0.35,
+   0.4,
+   0.55,
+   0.75,
+   1,
+   1.25,
+   1.4,
+   1.4,
+   1.35,
+   1.25,
+   1.2,
+   1.2,
+   1.25,
+   1.3,
+   1.4,
+   1.4,
+   1.3,
+   1.1,
+   0.85,
+   0.7
+  ],
+  "runs": 40,
+  "days": 30
+ },
+ "rules": {
+  "fifo": {
+   "name": "First come, first served",
+   "policy": "fifo",
+   "levels": [
+    {
+     "level": 1,
+     "goal": 1,
+     "onTime": 0.2205,
+     "onTimeCi": 0.0152,
+     "median": 33.5954,
+     "p95": 145.4474,
+     "longest": 212.5856
+    },
+    {
+     "level": 2,
+     "goal": 0.8,
+     "onTime": 0.3119,
+     "onTimeCi": 0.0088,
+     "median": 34.2232,
+     "p95": 148.722,
+     "longest": 243.403
+    },
+    {
+     "level": 3,
+     "goal": 0.75,
+     "onTime": 0.4737,
+     "onTimeCi": 0.0148,
+     "median": 34.1846,
+     "p95": 148.553,
+     "longest": 250.3573
+    },
+    {
+     "level": 4,
+     "goal": 0.7,
+     "onTime": 0.6675,
+     "onTimeCi": 0.0178,
+     "median": 34.6885,
+     "p95": 148.7647,
+     "longest": 251.1684
+    },
+    {
+     "level": 5,
+     "goal": 0.7,
+     "onTime": 0.898,
+     "onTimeCi": 0.0131,
+     "median": 34.2547,
+     "p95": 149.0004,
+     "longest": 246.328
+    }
+   ]
+  },
+  "strict": {
+   "name": "Most urgent first",
+   "policy": "strict",
+   "levels": [
+    {
+     "level": 1,
+     "goal": 1,
+     "onTime": 0.2161,
+     "onTimeCi": 0.0141,
+     "median": 1.8349,
+     "p95": 10.1019,
+     "longest": 18.8635
+    },
+    {
+     "level": 2,
+     "goal": 0.8,
+     "onTime": 0.9264,
+     "onTimeCi": 0.0032,
+     "median": 2.098,
+     "p95": 11.6587,
+     "longest": 31.554
+    },
+    {
+     "level": 3,
+     "goal": 0.75,
+     "onTime": 0.9319,
+     "onTimeCi": 0.0053,
+     "median": 3.7363,
+     "p95": 35.8764,
+     "longest": 107.4705
+    },
+    {
+     "level": 4,
+     "goal": 0.7,
+     "onTime": 0.5533,
+     "onTimeCi": 0.0161,
+     "median": 46.0247,
+     "p95": 307.2268,
+     "longest": 532.6468
+    },
+    {
+     "level": 5,
+     "goal": 0.7,
+     "onTime": 0.4175,
+     "onTimeCi": 0.016,
+     "median": 204.4997,
+     "p95": 814.5765,
+     "longest": 1102.9693
+    }
+   ]
+  },
+  "clock": {
+   "name": "Urgency plus waiting time",
+   "policy": "clock",
+   "levels": [
+    {
+     "level": 1,
+     "goal": 1,
+     "onTime": 0.2155,
+     "onTimeCi": 0.0143,
+     "median": 1.8217,
+     "p95": 9.6105,
+     "longest": 17.4198
+    },
+    {
+     "level": 2,
+     "goal": 0.8,
+     "onTime": 0.4718,
+     "onTimeCi": 0.014,
+     "median": 11.0858,
+     "p95": 38.9347,
+     "longest": 65.7161
+    },
+    {
+     "level": 3,
+     "goal": 0.75,
+     "onTime": 0.5411,
+     "onTimeCi": 0.0168,
+     "median": 26.2622,
+     "p95": 110.5788,
+     "longest": 182.6987
+    },
+    {
+     "level": 4,
+     "goal": 0.7,
+     "onTime": 0.5547,
+     "onTimeCi": 0.0181,
+     "median": 49.6632,
+     "p95": 222.6468,
+     "longest": 349.9132
+    },
+    {
+     "level": 5,
+     "goal": 0.7,
+     "onTime": 0.5778,
+     "onTimeCi": 0.0194,
+     "median": 89.5365,
+     "p95": 424.935,
+     "longest": 663.3139
+    }
+   ]
+  },
+  "guarded": {
+   "name": "Urgent first, then waiting time",
+   "policy": "guarded",
+   "levels": [
+    {
+     "level": 1,
+     "goal": 1,
+     "onTime": 0.2163,
+     "onTimeCi": 0.0145,
+     "median": 1.7898,
+     "p95": 9.883,
+     "longest": 18.0946
+    },
+    {
+     "level": 2,
+     "goal": 0.8,
+     "onTime": 0.9346,
+     "onTimeCi": 0.0033,
+     "median": 2.0067,
+     "p95": 11.0863,
+     "longest": 31.1822
+    },
+    {
+     "level": 3,
+     "goal": 0.75,
+     "onTime": 0.5295,
+     "onTimeCi": 0.0164,
+     "median": 27.3033,
+     "p95": 115.644,
+     "longest": 188.7242
+    },
+    {
+     "level": 4,
+     "goal": 0.7,
+     "onTime": 0.5449,
+     "onTimeCi": 0.0179,
+     "median": 51.4752,
+     "p95": 231.7877,
+     "longest": 360.6503
+    },
+    {
+     "level": 5,
+     "goal": 0.7,
+     "onTime": 0.5693,
+     "onTimeCi": 0.0192,
+     "median": 92.4435,
+     "p95": 438.8592,
+     "longest": 675.4755
+    }
+   ]
+  },
+  "fast": {
+   "name": "One doctor kept for minor cases",
+   "policy": "fast",
+   "levels": [
+    {
+     "level": 1,
+     "goal": 1,
+     "onTime": 0.1815,
+     "onTimeCi": 0.0132,
+     "median": 2.9302,
+     "p95": 13.9907,
+     "longest": 26.3412
+    },
+    {
+     "level": 2,
+     "goal": 0.8,
+     "onTime": 0.8396,
+     "onTimeCi": 0.0044,
+     "median": 3.2743,
+     "p95": 16.8575,
+     "longest": 45.9589
+    },
+    {
+     "level": 3,
+     "goal": 0.75,
+     "onTime": 0.7267,
+     "onTimeCi": 0.0121,
+     "median": 10.1434,
+     "p95": 97.7552,
+     "longest": 212.4164
+    },
+    {
+     "level": 4,
+     "goal": 0.7,
+     "onTime": 0.61,
+     "onTimeCi": 0.0163,
+     "median": 34.6897,
+     "p95": 248.3247,
+     "longest": 414.0204
+    },
+    {
+     "level": 5,
+     "goal": 0.7,
+     "onTime": 0.4279,
+     "onTimeCi": 0.0161,
+     "median": 195.7908,
+     "p95": 807.8394,
+     "longest": 1101.2413
+    }
+   ]
+  }
+ },
+ "rosters": {
+  "strict": {
+   "name": "Most urgent first, same 15 shifts at better times",
+   "policy": "strict",
+   "levels": [
+    {
+     "level": 1,
+     "goal": 1,
+     "onTime": 0.4192,
+     "onTimeCi": 0.0214,
+     "median": 0.6305,
+     "p95": 8.9965,
+     "longest": 18.8751
+    },
+    {
+     "level": 2,
+     "goal": 0.8,
+     "onTime": 0.9572,
+     "onTimeCi": 0.0031,
+     "median": 0.5573,
+     "p95": 9.3559,
+     "longest": 41.5948
+    },
+    {
+     "level": 3,
+     "goal": 0.75,
+     "onTime": 0.9828,
+     "onTimeCi": 0.0019,
+     "median": 0.7856,
+     "p95": 17.5145,
+     "longest": 92.8838
+    },
+    {
+     "level": 4,
+     "goal": 0.7,
+     "onTime": 0.9261,
+     "onTimeCi": 0.0065,
+     "median": 1.9509,
+     "p95": 75.5269,
+     "longest": 252.5129
+    },
+    {
+     "level": 5,
+     "goal": 0.7,
+     "onTime": 0.8837,
+     "onTimeCi": 0.0098,
+     "median": 3.8021,
+     "p95": 227.075,
+     "longest": 616.5468
+    }
+   ],
+   "starts": [
+    0,
+    1,
+    6,
+    7,
+    8,
+    8,
+    9,
+    9,
+    11,
+    15,
+    15,
+    16,
+    17,
+    17,
+    18
+   ],
+   "onDuty": [
+    4,
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7,
+    7,
+    6,
+    7,
+    6,
+    6,
+    7,
+    6,
+    6,
+    6,
+    6,
+    4
+   ]
+  },
+  "guarded": {
+   "name": "Urgent first, then waiting time, same 15 shifts at better times",
+   "policy": "guarded",
+   "levels": [
+    {
+     "level": 1,
+     "goal": 1,
+     "onTime": 0.4144,
+     "onTimeCi": 0.0211,
+     "median": 0.6352,
+     "p95": 8.941,
+     "longest": 19.718
+    },
+    {
+     "level": 2,
+     "goal": 0.8,
+     "onTime": 0.9569,
+     "onTimeCi": 0.003,
+     "median": 0.5875,
+     "p95": 9.3484,
+     "longest": 41.9421
+    },
+    {
+     "level": 3,
+     "goal": 0.75,
+     "onTime": 0.9251,
+     "onTimeCi": 0.0076,
+     "median": 2.5154,
+     "p95": 35.9958,
+     "longest": 111.0094
+    },
+    {
+     "level": 4,
+     "goal": 0.7,
+     "onTime": 0.9447,
+     "onTimeCi": 0.0069,
+     "median": 3.0125,
+     "p95": 62.7609,
+     "longest": 187.2745
+    },
+    {
+     "level": 5,
+     "goal": 0.7,
+     "onTime": 0.9612,
+     "onTimeCi": 0.0067,
+     "median": 3.5284,
+     "p95": 105.9635,
+     "longest": 283.7875
+    }
+   ],
+   "starts": [
+    0,
+    6,
+    6,
+    8,
+    8,
+    8,
+    9,
+    11,
+    14,
+    15,
+    16,
+    16,
+    17,
+    18,
+    22
+   ],
+   "onDuty": [
+    4,
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    5,
+    6,
+    6,
+    7,
+    7,
+    7,
+    6,
+    7,
+    6,
+    6,
+    7,
+    6,
+    6,
+    6,
+    6,
+    5
+   ]
+  }
+ }
+}
